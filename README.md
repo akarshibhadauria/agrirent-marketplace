@@ -1,113 +1,107 @@
-# 🚜 AgriRent Marketplace (Smart IoT & Escrow Rental Platform)
+# 🚜 AgriRent Marketplace — Smart IoT & Escrow Rural Rental Platform
 
-An advanced, high-trust Full-Stack (MERN) marketplace designed for seamless agricultural equipment rentals. Unlike traditional rental platforms, **AgriRent** solves real-world trust deficits between farmers and asset owners by integrating a **Simulated IoT Asset Activation System** and a secure **Smart Escrow Financial Workflow**.
+A high-trust full-stack agricultural equipment rental marketplace built with **Next.js**, **Node.js/Express**, and **MongoDB**. AgriRent addresses real-world trust barriers between farmers and machinery owners by combining a **Smart Escrow Payment Workflow**, **Simulated IoT Equipment Activation**, **AI Machinery Guidance**, and a **Farmer Feedback & Rating System**.
 
 ---
 
 ## 💡 The Problem & Our Unique Solution (X-Factor)
 
-### The Core Problem in Agri-Rentals:
-1. **Owners fear equipment damage/theft:** They worry renters will overuse or mistreat expensive machinery.
-2. **Farmers fear financial fraud:** They worry about paying upfront only to receive faulty, malfunctioning equipment.
+### Core Challenges in Rural Equipment Rentals
+1. **Owners fear equipment misuse or unauthorized operation:** Machinery owners hesitate to hand over expensive tractors and harvesters without controlled activation.
+2. **Farmers fear upfront payment fraud:** Renters worry about paying in advance without assurance that the equipment will be delivered and operational.
 
-### Our Solution:
-*   **Smart Escrow Wallet:** When a farmer books an item, the funds are securely held by the platform's Escrow system (`HELD_IN_ESCROW`). Funds are only released to the vendor after successful confirmation of the job or automated usage tracking verification.
-*   **Simulated IoT Switch (Pay-Per-Hour):** Equipment is locked out-of-the-box. Upon arrival, the farmer uses a secure 6-digit dynamic activation key via the app to "Unlock/Start" the tractor. The system tracks the precise minutes used, transitioning from flat daily rates to a fair, usage-based pricing engine.
+### How AgriRent Solves It
+- **Smart Escrow Workflow:** When a farmer books equipment, funds move into an escrow-managed lifecycle (`HELD_IN_ESCROW` → `RELEASED` or `REFUNDED`), ensuring owners only receive payout after verified fulfillment.
+- **Simulated IoT Activation System:** Owners generate a dynamic **IoT Activation Token** for confirmed bookings, allowing verified activation tracking before usage begins.
+- **Farmer Feedback & Trust Ratings:** Renters submit verified star ratings (1–5) and reviews persisted in MongoDB, automatically updating `averageRating` and `numReviews` across listings.
+- **AI Machinery Advisor (`/ai-advisor`):** Helps farmers choose the right agricultural machinery based on crop and field requirements.
 
 ---
 
 ## 🛠️ Tech Stack & Architecture
 
-- **Frontend:** React.js, Tailwind CSS, Context API / Zustand, React Router Dom
-- **Backend:** Node.js, Express.js, JWT (HTTP-only cookies), Socket.io (for real-time dispute alerts)
-- **Database:** MongoDB (Mongoose), featuring geospatial queries (`$geoNear`) for finding nearby tools.
+- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, Lucide Icons
+- **Backend:** Node.js, Express.js, REST APIs, JWT Authentication
+- **Database:** MongoDB & Mongoose ODM
 
 ```text
-       [ React.js / Tailwind CSS Frontend ]
-                        │
-            HTTP/REST   │   WebSockets (Live Lock Status)
-         ┌──────────────┴──────────────┐
-         ▼                             ▼
-┌──────────────────────────────────────────────┐
-│          Node.js / Express.js Backend        │
-└──────────────────────┬───────────────────────┘
-                       ▼
-         ┌───────────────────────────┐
-         │     MongoDB Database      │
-         └───────────────────────────┘
-```
-
-
----
-
-## 📂 Project Structure
-
-```text
+[ Next.js + TypeScript Frontend (frontend-next) ]
+                      │
+                 HTTP / REST API
+                      ▼
+       [ Node.js + Express.js Backend ]
+                      │
+                  Mongoose ODM
+                      ▼
+            [ MongoDB / Atlas DB ]
+📂 Project Structure
+Plaintext
 agrirent-marketplace/
+├── backend/                  # Node.js + Express REST API
+│   ├── config/               # MongoDB connection setup
+│   ├── controllers/          # Business logic (Auth, Equipment, Bookings, Escrow/IoT)
+│   ├── middleware/           # JWT auth & error handling middleware
+│   ├── models/               # Mongoose schemas (User, Equipment with Reviews, Booking)
+│   ├── routes/               # API routes (/api/auth, /api/equipment, /api/bookings, /api/ai)
+│   └── server.js             # Express entry point
 │
-├── backend/                  # Node.js + Express Server
-│   ├── config/               # DB connection configurations
-│   ├── controllers/          # Business logic (Auth, Escrow Engine, IoT Validation)
-│   ├── models/               # Schemas (User.js, Equipment.js, Booking.js)
-│   ├── routes/               # API Router setup (/api/v1/...)
-│   └── server.js             # Entry point
+├── frontend-next/            # Next.js App Router Client
+│   ├── app/                  # Pages (Marketplace Home, Equipment Detail, Dashboard, AI Advisor)
+│   ├── components/           # Reusable UI (Navbar, EquipmentCard, Category Filters)
+│   ├── lib/                  # Axios API client configuration
+│   └── types/                # TypeScript interfaces
 │
-└── frontend/                 # React UI Client
-    ├── src/
-    │   ├── components/       # Reusable blocks (Navbar, MapView, Timer)
-    │   ├── pages/            # Dashboard, EscrowPanel, AssetDetails
-    │   └── App.jsx
-```
+└── README.md
+🚀 Key Features Built
+Role-Aware Marketplace & Dashboard: Farmers can browse, filter, book, and review machinery; owners can list, manage, and delete equipment while handling incoming booking requests.
 
----
+10+ Agricultural Categories with Smart Image Fallbacks: Supports Tractor, Harvester, Tiller, Tillage, Seeder, Sprayer, Thresher, Trolley, Irrigation, and Other with automatic category fallback imagery.
 
-## 🚀 Key Features Built
+Smart Escrow State Machine: Tracks booking payment lifecycle (Pay to Escrow, Release Escrow, Refund Escrow) with transparent status badges.
 
-- [ ] **Dual-Role Authentication:** Separate dynamic workflows for Farmers (Renters) and Vendors (Owners) protected by secure JWTs.
-- [ ] **Geospatial Proximity Search:** Find available equipment within a 10km to 50km radius using MongoDB Location Indexes.
-- [ ] **Smart Escrow State-Machine:** Manages payment lifecycles through states: `HELD_IN_ESCROW`, `RELEASED`, `DISPUTED`, `REFUNDED`.
-- [ ] **IoT Dynamic Activation:** Generate unique short-lived tokens to simulate physical activation logs on heavy machinery.
+IoT Token Generation & Machine Activation: Enables owners/renters to generate activation keys and trigger machine activation states from the dashboard.
 
----
+Persistent Farmer Reviews & Star Ratings: End-to-end review submission and aggregation (averageRating, numReviews) displayed on both marketplace cards and equipment detail pages.
 
-## 💻 Getting Started Locally
+💻 Getting Started Locally
+Prerequisites
+Node.js (v18+ recommended)
 
-### Prerequisites
-- Node.js (v18+ recommended)
-- MongoDB Atlas Account or Local MongoDB Community Server
+MongoDB Atlas account or local MongoDB server
 
-### Setup Steps
+1. Clone the Repository
+Bash
+git clone [https://github.com/akarshibhadauria/agrirent-marketplace.git](https://github.com/akarshibhadauria/agrirent-marketplace.git)
+cd agrirent-marketplace
+2. Configure & Run Backend
+Bash
+cd backend
+npm install
+Create a .env file inside backend/:
 
- 1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   cd agrirent-marketplace
-   ```
+Code snippet
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_super_secure_jwt_secret
+Start the backend server:
 
-2. **Configure Environment Variables:**
-   Create a `.env` file inside the `backend` directory:
-   ```env
-   PORT=5000
-   MONGO_URI=your_mongodb_connection_string
-   JWT_SECRET=your_super_secure_jwt_secret
-   ```
+Bash
+npm run dev
+3. Configure & Run Frontend
+Bash
+cd ../frontend-next
+npm install
+Create a .env.local file inside frontend-next/ (optional for local dev):
 
-3. **Install Backend Dependencies & Run:**
-   ```bash
-   cd backend
-   npm install
-   npm run dev
-   ```
+Code snippet
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+Start the Next.js development server:
 
-4. **Install Frontend Dependencies & Run:**
-   ```bash
-   cd ../frontend
-   npm install
-   npm run dev
-   ```
+Bash
+npm run dev
+🔮 Future Production Enhancements
+Real escrow payment gateway integration (Razorpay Route / Stripe Connect)
 
----
- *"I engineered a high-trust agri-rental platform resolving peer-to-peer security issues. I implemented an advanced Escrow pattern using MongoDB transaction checkpoints to lock down payments safely until IoT simulation signals validated successful equipment delivery. This completely removes the friction of upfront payment frauds in rural setups."*
+Physical GPS/IoT relay hardware integration via MQTT/webhooks
 
-
-
+Direct cloud image uploads via Cloudinary / AWS S3
