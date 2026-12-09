@@ -1,0 +1,33 @@
+### 1. Test User Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ramesh@example.com",
+  "password": "password123"
+}
+
+### 2. Create Equipment (Token already added)
+POST http://localhost:5000/api/equipment
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YWUxMDAxZGRlNzU3NjY4NDEwOTYzMGEiLCJpYXQiOjE3OTMxMzA1MjUsImV4cCI6MTc5NTcyMjUyNX0.EkPaX30NCLtDVrzooiAOVIdECF1R-FPcgWrPHFSmKpE
+
+{
+  "title": "Mahindra 575 DI Tractor",
+  "description": "45 HP heavy duty tractor with rotavator",
+  "category": "Tractor",
+  "pricePerDay": 1800,
+  "images": [
+    "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=800"
+  ],
+  "location": {
+    "villageOrCity": "Shamshabad",
+    "district": "Agra",
+    "state": "Uttar Pradesh",
+    "pincode": "283125"
+  }
+}
+
+### 3. Get All Equipment
+GET http://localhost:5000/api/equipment
+
