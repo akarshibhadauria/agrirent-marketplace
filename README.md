@@ -1,122 +1,71 @@
-# 🚜 AgriRent Marketplace — Smart IoT & Escrow Rural Rental Platform
+# AgriRent Marketplace
 
-A high-trust full-stack agricultural equipment rental marketplace built with **Next.js**, **Node.js/Express**, and **MongoDB**. AgriRent addresses real-world trust barriers between farmers and machinery owners by combining a **Smart Escrow Payment Workflow**, **Simulated IoT Equipment Activation**, **AI Machinery Guidance**, and a **Farmer Feedback & Rating System**.
+Full-stack agricultural equipment rental marketplace connecting farmers and equipment owners with geospatial proximity discovery, dual-role workflows, smart escrow state management, and simulated dynamic IoT device activation.
 
----
-
-## 💡 The Problem & Our Unique Solution (X-Factor)
-
-### Core Challenges in Rural Equipment Rentals
-1. **Owners fear equipment misuse or unauthorized operation:** Machinery owners hesitate to hand over expensive tractors and harvesters without controlled activation.
-2. **Farmers fear upfront payment fraud:** Renters worry about paying in advance without assurance that the equipment will be delivered and operational.
-
-### How AgriRent Solves It
-- **Smart Escrow Workflow:** When a farmer books equipment, funds move into an escrow-managed lifecycle (`HELD_IN_ESCROW` → `RELEASED` or `REFUNDED`), ensuring owners only receive payout after verified fulfillment.
-- **Simulated IoT Activation System:** Owners generate a dynamic **IoT Activation Token** for confirmed bookings, allowing verified activation tracking before usage begins.
-- **Farmer Feedback & Trust Ratings:** Renters submit verified star ratings (1–5) and reviews persisted in MongoDB, automatically updating `averageRating` and `numReviews` across listings.
-- **AI Machinery Advisor (`/ai-advisor`):** Helps farmers choose the right agricultural machinery based on crop and field requirements.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, Lucide Icons
-- **Backend:** Node.js, Express.js, REST APIs, JWT Authentication
-- **Database:** MongoDB & Mongoose ODM
+## Architecture Diagram
 
 ```text
-[ Next.js + TypeScript Frontend (frontend-next) ]
-                      │
-                 HTTP / REST API
-                      ▼
-       [ Node.js + Express.js Backend ]
-                      │
-                  Mongoose ODM
-                      ▼
-            [ MongoDB / Atlas DB ]
-```
++-------------------------------------------------------------------+
+|                     Client Layer (Browser)                        |
+|        Next.js (App Router), TypeScript, Tailwind CSS             |
++---------------------------------+---------------------------------+
+                                  |
+             HTTPS / REST APIs & Real-Time Events (Socket.io)
+                                  |
+                                  v
++-------------------------------------------------------------------+
+|                      Application Backend                          |
+|         Node.js, Express.js, JWT Auth, Middleware, Controllers    |
+|  +-----------------------+  +------------------+  +------------+  |
+|  | Geo Proximity Search  |  | Escrow State Mgt |  | 6-Digit    |  |
+|  | ($geoNear)            |  | HELD_IN_ESCROW / |  | IoT Sim    |  |
+|  |                       |  | RELEASED / etc.  |  | Activation |  |
+|  +-----------------------+  +------------------+  +------------+  |
++---------------------------------+---------------------------------+
+                                  |
+                           Mongoose ODM
+                                  |
+                                  v
++-------------------------------------------------------------------+
+|                        Database Layer                             |
+|                     MongoDB (Users, Equipment,                    |
+|                        Bookings / Escrow)                         |
++-------------------------------------------------------------------+
+Tech Stack
+Frontend: Next.js (App Router), TypeScript, Tailwind CSS
 
----
+Backend: Node.js, Express.js, REST APIs, Socket.io
 
-## 📂 Project Structure
+Database & Auth: MongoDB, Mongoose, JWT Authentication
 
-```text
-agrirent-marketplace/
-├── backend/                  # Node.js + Express REST API
-│   ├── config/               # MongoDB connection setup
-│   ├── controllers/          # Business logic (Auth, Equipment, Bookings, Escrow/IoT)
-│   ├── middleware/           # JWT auth & error handling middleware
-│   ├── models/               # Mongoose schemas (User, Equipment with Reviews, Booking)
-│   ├── routes/               # API routes (/api/auth, /api/equipment, /api/bookings, /api/ai)
-│   └── server.js             # Express entry point
-│
-├── frontend-next/            # Next.js App Router Client
-│   ├── app/                  # Pages (Marketplace Home, Equipment Detail, Dashboard, AI Advisor)
-│   ├── components/           # Reusable UI (Navbar, EquipmentCard, Category Filters)
-│   ├── lib/                  # Axios API client configuration
-│   └── types/                # TypeScript interfaces
-│
-└── README.md
-```
+Key Features
+Equipment Discovery & Proximity Search: Browse, filter, and list agricultural machinery with location-based proximity search ($geoNear).
 
----
+Dual-Role Workflows: Dedicated flows for equipment owners and renters/farmers.
 
-## 🚀 Key Features Built
+Smart Escrow State Machine: Tracks booking payment and rental states cleanly across HELD_IN_ESCROW, RELEASED, DISPUTED, and REFUNDED.
 
-- **Role-Aware Marketplace & Dashboard:** Farmers can browse, filter, book, and review machinery; owners can list, manage, and delete equipment while handling incoming booking requests.
-- **10+ Agricultural Categories with Smart Image Fallbacks:** Supports `Tractor`, `Harvester`, `Tiller`, `Tillage`, `Seeder`, `Sprayer`, `Thresher`, `Trolley`, `Irrigation`, and `Other` with automatic category fallback imagery.
-- **Smart Escrow State Machine:** Tracks booking payment lifecycle (`Pay to Escrow`, `Release Escrow`, `Refund Escrow`) with transparent status badges.
-- **IoT Token Generation & Machine Activation:** Enables owners/renters to generate activation keys and trigger machine activation states from the dashboard.
-- **Persistent Farmer Reviews & Star Ratings:** End-to-end review submission and aggregation (`averageRating`, `numReviews`) displayed on both marketplace cards and equipment detail pages.
+Simulated 6-Digit IoT Activation: Dynamic 6-digit activation code flow for equipment handover and rental session start.
 
----
+Project Structure
+backend/ — Express server, routes, controllers, models, middleware, and database config
 
-## 💻 Getting Started Locally
+frontend-next/ — Next.js App Router frontend (app/, components/, lib/, types/)
 
-### Prerequisites
-- Node.js (v18+ recommended)
-- MongoDB Atlas account or local MongoDB server
+README.md — Project overview, architecture, and setup guide
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/akarshibhadauria/agrirent-marketplace.git
-cd agrirent-marketplace
-```
-
-### 2. Configure & Run Backend
-```bash
+Local Setup
+1. Backend
+Bash
 cd backend
 npm install
-```
-Create a `.env` file inside `backend/`:
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_super_secure_jwt_secret
-```
-Start the backend server:
-```bash
+# Configure .env with PORT, MONGO_URI, and JWT_SECRET
 npm run dev
-```
-
-### 3. Configure & Run Frontend
-```bash
-cd ../frontend-next
+2. Frontend
+Bash
+cd frontend-next
 npm install
-```
-Create a `.env.local` file inside `frontend-next/` (optional for local dev):
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
-Start the Next.js development server:
-```bash
+# Configure .env.local with NEXT_PUBLIC_API_URL
 npm run dev
-```
-
----
-
-## 🔮 Future Production Enhancements
-- Real escrow payment gateway integration (Razorpay Route / Stripe Connect)
-- Physical GPS/IoT relay hardware integration via MQTT/webhooks
-- Direct cloud image uploads via Cloudinary / AWS S3
-```
+Deployment
+Backend & Frontend: Can be deployed together on Render (backend and frontend-next services).
