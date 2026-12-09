@@ -34,8 +34,13 @@ A high-trust full-stack agricultural equipment rental marketplace built with **N
                   Mongoose ODM
                       ▼
             [ MongoDB / Atlas DB ]
-📂 Project Structure
-Plaintext
+```
+
+---
+
+## 📂 Project Structure
+
+```text
 agrirent-marketplace/
 ├── backend/                  # Node.js + Express REST API
 │   ├── config/               # MongoDB connection setup
@@ -52,56 +57,66 @@ agrirent-marketplace/
 │   └── types/                # TypeScript interfaces
 │
 └── README.md
-🚀 Key Features Built
-Role-Aware Marketplace & Dashboard: Farmers can browse, filter, book, and review machinery; owners can list, manage, and delete equipment while handling incoming booking requests.
+```
 
-10+ Agricultural Categories with Smart Image Fallbacks: Supports Tractor, Harvester, Tiller, Tillage, Seeder, Sprayer, Thresher, Trolley, Irrigation, and Other with automatic category fallback imagery.
+---
 
-Smart Escrow State Machine: Tracks booking payment lifecycle (Pay to Escrow, Release Escrow, Refund Escrow) with transparent status badges.
+## 🚀 Key Features Built
 
-IoT Token Generation & Machine Activation: Enables owners/renters to generate activation keys and trigger machine activation states from the dashboard.
+- **Role-Aware Marketplace & Dashboard:** Farmers can browse, filter, book, and review machinery; owners can list, manage, and delete equipment while handling incoming booking requests.
+- **10+ Agricultural Categories with Smart Image Fallbacks:** Supports `Tractor`, `Harvester`, `Tiller`, `Tillage`, `Seeder`, `Sprayer`, `Thresher`, `Trolley`, `Irrigation`, and `Other` with automatic category fallback imagery.
+- **Smart Escrow State Machine:** Tracks booking payment lifecycle (`Pay to Escrow`, `Release Escrow`, `Refund Escrow`) with transparent status badges.
+- **IoT Token Generation & Machine Activation:** Enables owners/renters to generate activation keys and trigger machine activation states from the dashboard.
+- **Persistent Farmer Reviews & Star Ratings:** End-to-end review submission and aggregation (`averageRating`, `numReviews`) displayed on both marketplace cards and equipment detail pages.
 
-Persistent Farmer Reviews & Star Ratings: End-to-end review submission and aggregation (averageRating, numReviews) displayed on both marketplace cards and equipment detail pages.
+---
 
-💻 Getting Started Locally
-Prerequisites
-Node.js (v18+ recommended)
+## 💻 Getting Started Locally
 
-MongoDB Atlas account or local MongoDB server
+### Prerequisites
+- Node.js (v18+ recommended)
+- MongoDB Atlas account or local MongoDB server
 
-1. Clone the Repository
-Bash
-git clone [https://github.com/akarshibhadauria/agrirent-marketplace.git](https://github.com/akarshibhadauria/agrirent-marketplace.git)
+### 1. Clone the Repository
+```bash
+git clone https://github.com/akarshibhadauria/agrirent-marketplace.git
 cd agrirent-marketplace
-2. Configure & Run Backend
-Bash
+```
+
+### 2. Configure & Run Backend
+```bash
 cd backend
 npm install
-Create a .env file inside backend/:
-
-Code snippet
+```
+Create a `.env` file inside `backend/`:
+```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_super_secure_jwt_secret
+```
 Start the backend server:
-
-Bash
+```bash
 npm run dev
-3. Configure & Run Frontend
-Bash
+```
+
+### 3. Configure & Run Frontend
+```bash
 cd ../frontend-next
 npm install
-Create a .env.local file inside frontend-next/ (optional for local dev):
-
-Code snippet
+```
+Create a `.env.local` file inside `frontend-next/` (optional for local dev):
+```env
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```
 Start the Next.js development server:
-
-Bash
+```bash
 npm run dev
-🔮 Future Production Enhancements
-Real escrow payment gateway integration (Razorpay Route / Stripe Connect)
+```
 
-Physical GPS/IoT relay hardware integration via MQTT/webhooks
+---
 
-Direct cloud image uploads via Cloudinary / AWS S3
+## 🔮 Future Production Enhancements
+- Real escrow payment gateway integration (Razorpay Route / Stripe Connect)
+- Physical GPS/IoT relay hardware integration via MQTT/webhooks
+- Direct cloud image uploads via Cloudinary / AWS S3
+```
