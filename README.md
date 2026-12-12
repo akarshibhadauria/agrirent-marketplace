@@ -1,71 +1,84 @@
-# AgriRent Marketplace
+# 🚜 AgriRent — Agricultural Equipment Rental Marketplace & AI Farming Advisor
 
-Full-stack agricultural equipment rental marketplace connecting farmers and equipment owners with geospatial proximity discovery, dual-role workflows, smart escrow state management, and simulated dynamic IoT device activation.
+**AgriRent** is a full-stack web application designed to connect farmers and equipment owners for seamless agricultural machinery rentals, paired with an integrated **AI Farming Advisor** for instant crop, soil, and equipment guidance.
 
-## Architecture Diagram
+🌐 **Live Demo:** [https://agrirent-marketplace-1.onrender.com](https://agrirent-marketplace-1.onrender.com)  
+⚙️ **Backend API:** [https://agrirent-marketplace.onrender.com](https://agrirent-marketplace.onrender.com)  
+📦 **Repository:** [https://github.com/akarshibhadauria/agrirent-marketplace](https://github.com/akarshibhadauria/agrirent-marketplace)
 
-```text
-+-------------------------------------------------------------------+
-|                     Client Layer (Browser)                        |
-|        Next.js (App Router), TypeScript, Tailwind CSS             |
-+---------------------------------+---------------------------------+
-                                  |
-             HTTPS / REST APIs & Real-Time Events (Socket.io)
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|                      Application Backend                          |
-|         Node.js, Express.js, JWT Auth, Middleware, Controllers    |
-|  +-----------------------+  +------------------+  +------------+  |
-|  | Geo Proximity Search  |  | Escrow State Mgt |  | 6-Digit    |  |
-|  | ($geoNear)            |  | HELD_IN_ESCROW / |  | IoT Sim    |  |
-|  |                       |  | RELEASED / etc.  |  | Activation |  |
-|  +-----------------------+  +------------------+  +------------+  |
-+---------------------------------+---------------------------------+
-                                  |
-                           Mongoose ODM
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|                        Database Layer                             |
-|                     MongoDB (Users, Equipment,                    |
-|                        Bookings / Escrow)                         |
-+-------------------------------------------------------------------+
-Tech Stack
-Frontend: Next.js (App Router), TypeScript, Tailwind CSS
+---
 
-Backend: Node.js, Express.js, REST APIs, Socket.io
+## ✨ Key Features
 
-Database & Auth: MongoDB, Mongoose, JWT Authentication
+- **Equipment Marketplace (Full CRUD):** Browse, list, update, and manage agricultural machinery (Tractors, Combine Harvesters, Rotavators, Seed Drills, Sprayers, Trolleys, and Threshers) with transparent daily/hourly pricing and location details.
+- **AI Farming Advisor (`/ai-advisor`):** Powered by the Google Gemini API to answer real-time farmer queries on crop management, machinery selection, and seasonal practices.
+- **User Authentication & Role Flows:** Secure account registration and login so equipment owners and renters can manage listings and bookings.
+- **Responsive Modern UI:** Built with Next.js and Tailwind CSS for smooth navigation across desktop and mobile devices.
+- **Cloud-Hosted Full-Stack Architecture:** Decoupled frontend and REST API backend connected to MongoDB Atlas for persistent data storage.
 
-Key Features
-Equipment Discovery & Proximity Search: Browse, filter, and list agricultural machinery with location-based proximity search ($geoNear).
+---
 
-Dual-Role Workflows: Dedicated flows for equipment owners and renters/farmers.
+## 🛠️ Tech Stack
 
-Smart Escrow State Machine: Tracks booking payment and rental states cleanly across HELD_IN_ESCROW, RELEASED, DISPUTED, and REFUNDED.
+- **Frontend:** Next.js, React, Tailwind CSS, JavaScript
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas
+- **AI Integration:** Google Gemini API
+- **Deployment:** Render (Frontend & Backend Web Services)
 
-Simulated 6-Digit IoT Activation: Dynamic 6-digit activation code flow for equipment handover and rental session start.
+---
 
-Project Structure
-backend/ — Express server, routes, controllers, models, middleware, and database config
+## 🚀 Getting Started (Local Setup)
 
-frontend-next/ — Next.js App Router frontend (app/, components/, lib/, types/)
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/akarshibhadauria/agrirent-marketplace.git](https://github.com/akarshibhadauria/agrirent-marketplace.git)
+cd agrirent-marketplace
+```
 
-README.md — Project overview, architecture, and setup guide
-
-Local Setup
-1. Backend
-Bash
+### 2. Backend Setup
+```bash
 cd backend
 npm install
-# Configure .env with PORT, MONGO_URI, and JWT_SECRET
-npm run dev
-2. Frontend
-Bash
-cd frontend-next
+```
+Create a `.env` file inside the `backend` folder:
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_jwt_secret
+```
+Start the backend server:
+```bash
+npm start
+```
+
+### 3. Frontend Setup
+```bash
+cd frontend
 npm install
-# Configure .env.local with NEXT_PUBLIC_API_URL
+```
+Create a `.env.local` file inside the `frontend` folder:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+GEMINI_API_KEY=your_google_gemini_api_key
+```
+Start the frontend development server:
+```bash
 npm run dev
-Deployment
-Backend & Frontend: Can be deployed together on Render (backend and frontend-next services).
+```
+Open `http://localhost:3000` in your browser.
+
+---
+
+## 📸 Core Modules
+
+- **Home & Equipment Catalog:** Filterable machinery listings with specs, rental rates, availability status, and images.
+- **List Equipment:** Dedicated form for owners to publish new machinery to the marketplace.
+- **AI Advisor:** Interactive conversational assistant for instant agricultural recommendations.
+
+---
+
+## 👩‍💻 Author
+
+**Akarshi Bhadauria**  
+- GitHub: [@akarshibhadauria](https://github.com/akarshibhadauria)
